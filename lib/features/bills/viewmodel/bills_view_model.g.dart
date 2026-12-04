@@ -33,7 +33,7 @@ final class BillsViewModelProvider
   BillsViewModel create() => BillsViewModel();
 }
 
-String _$billsViewModelHash() => r'919fea77c18d6809cc564ec791d4958038c9faf9';
+String _$billsViewModelHash() => r'c027bcb999c98e00293cd92c0d39beaea21c9edf';
 
 abstract class _$BillsViewModel extends $AsyncNotifier<BillsState> {
   FutureOr<BillsState> build();

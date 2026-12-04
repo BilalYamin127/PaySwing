@@ -1,0 +1,3 @@
+tags:
+  preview:
+    skip: "Visual previews. Run: flutter test --tags preview --run-skipped --update-goldens"

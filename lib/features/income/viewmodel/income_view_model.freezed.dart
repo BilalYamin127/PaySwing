@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$IncomeState {
 
- List<SourceView> get sources; IncomeForecast get forecast;/// Last months plus this month so far, oldest first.
+ DateTime get today; List<SourceView> get sources; IncomeForecast get forecast;/// Last months plus this month so far, oldest first.
  List<MonthIncome> get history; String get currencyCode;
 /// Create a copy of IncomeState
 /// with the given fields replaced by the non-null parameter values.
@@ -28,20 +28,20 @@ $IncomeStateCopyWith<IncomeState> get copyWith => _$IncomeStateCopyWithImpl<Inco
 @override
 bool operator ==(Object other) {
   final _this = this as IncomeState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is IncomeState&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&(identical(other.forecast, _this.forecast) || other.forecast == _this.forecast)&&const DeepCollectionEquality().equals(other.history, _this.history)&&(identical(other.currencyCode, _this.currencyCode) || other.currencyCode == _this.currencyCode));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is IncomeState&&(identical(other.today, _this.today) || other.today == _this.today)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&(identical(other.forecast, _this.forecast) || other.forecast == _this.forecast)&&const DeepCollectionEquality().equals(other.history, _this.history)&&(identical(other.currencyCode, _this.currencyCode) || other.currencyCode == _this.currencyCode));
 }
 
 
 @override
 int get hashCode {
   final _this = this as IncomeState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.sources),_this.forecast,const DeepCollectionEquality().hash(_this.history),_this.currencyCode);
+  return Object.hash(runtimeType,_this.today,const DeepCollectionEquality().hash(_this.sources),_this.forecast,const DeepCollectionEquality().hash(_this.history),_this.currencyCode);
 }
 
 @override
 String toString() {
   final _this = this as IncomeState;
-  return 'IncomeState(sources: ${_this.sources}, forecast: ${_this.forecast}, history: ${_this.history}, currencyCode: ${_this.currencyCode})';
+  return 'IncomeState(today: ${_this.today}, sources: ${_this.sources}, forecast: ${_this.forecast}, history: ${_this.history}, currencyCode: ${_this.currencyCode})';
 }
 
 
@@ -52,7 +52,7 @@ abstract mixin class $IncomeStateCopyWith<$Res>  {
   factory $IncomeStateCopyWith(IncomeState value, $Res Function(IncomeState) _then) = _$IncomeStateCopyWithImpl;
 @useResult
 $Res call({
- List<SourceView> sources, IncomeForecast forecast, List<MonthIncome> history, String currencyCode
+ DateTime today, List<SourceView> sources, IncomeForecast forecast, List<MonthIncome> history, String currencyCode
 });
 
 
@@ -69,9 +69,10 @@ class _$IncomeStateCopyWithImpl<$Res>
 
 /// Create a copy of IncomeState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? sources = null,Object? forecast = null,Object? history = null,Object? currencyCode = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? today = null,Object? sources = null,Object? forecast = null,Object? history = null,Object? currencyCode = null,}) {
   return _then(IncomeState(
-sources: null == sources ? _self.sources : sources // ignore: cast_nullable_to_non_nullable
+today: null == today ? _self.today : today // ignore: cast_nullable_to_non_nullable
+as DateTime,sources: null == sources ? _self.sources : sources // ignore: cast_nullable_to_non_nullable
 as List<SourceView>,forecast: null == forecast ? _self.forecast : forecast // ignore: cast_nullable_to_non_nullable
 as IncomeForecast,history: null == history ? _self.history : history // ignore: cast_nullable_to_non_nullable
 as List<MonthIncome>,currencyCode: null == currencyCode ? _self.currencyCode : currencyCode // ignore: cast_nullable_to_non_nullable
@@ -160,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<SourceView> sources,  IncomeForecast forecast,  List<MonthIncome> history,  String currencyCode)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime today,  List<SourceView> sources,  IncomeForecast forecast,  List<MonthIncome> history,  String currencyCode)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _IncomeState() when $default != null:
-return $default(_that.sources,_that.forecast,_that.history,_that.currencyCode);case _:
+return $default(_that.today,_that.sources,_that.forecast,_that.history,_that.currencyCode);case _:
   return orElse();
 
 }
@@ -181,10 +182,10 @@ return $default(_that.sources,_that.forecast,_that.history,_that.currencyCode);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<SourceView> sources,  IncomeForecast forecast,  List<MonthIncome> history,  String currencyCode)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime today,  List<SourceView> sources,  IncomeForecast forecast,  List<MonthIncome> history,  String currencyCode)  $default,) {final _that = this;
 switch (_that) {
 case _IncomeState():
-return $default(_that.sources,_that.forecast,_that.history,_that.currencyCode);case _:
+return $default(_that.today,_that.sources,_that.forecast,_that.history,_that.currencyCode);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +202,10 @@ return $default(_that.sources,_that.forecast,_that.history,_that.currencyCode);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<SourceView> sources,  IncomeForecast forecast,  List<MonthIncome> history,  String currencyCode)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime today,  List<SourceView> sources,  IncomeForecast forecast,  List<MonthIncome> history,  String currencyCode)?  $default,) {final _that = this;
 switch (_that) {
 case _IncomeState() when $default != null:
-return $default(_that.sources,_that.forecast,_that.history,_that.currencyCode);case _:
+return $default(_that.today,_that.sources,_that.forecast,_that.history,_that.currencyCode);case _:
   return null;
 
 }
@@ -216,9 +217,10 @@ return $default(_that.sources,_that.forecast,_that.history,_that.currencyCode);c
 
 
 class _IncomeState implements IncomeState {
-  const _IncomeState({required  List<SourceView> sources, required this.forecast, required  List<MonthIncome> history, required this.currencyCode}): _sources = sources,_history = history;
+  const _IncomeState({required this.today, required  List<SourceView> sources, required this.forecast, required  List<MonthIncome> history, required this.currencyCode}): _sources = sources,_history = history;
   
 
+@override final  DateTime today;
  final  List<SourceView> _sources;
 @override List<SourceView> get sources {
   if (_sources is EqualUnmodifiableListView) return _sources;
@@ -248,18 +250,18 @@ _$IncomeStateCopyWith<_IncomeState> get copyWith => __$IncomeStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _IncomeState&&const DeepCollectionEquality().equals(other.sources, _sources)&&(identical(other.forecast, forecast) || other.forecast == forecast)&&const DeepCollectionEquality().equals(other.history, _history)&&(identical(other.currencyCode, currencyCode) || other.currencyCode == currencyCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _IncomeState&&(identical(other.today, today) || other.today == today)&&const DeepCollectionEquality().equals(other.sources, _sources)&&(identical(other.forecast, forecast) || other.forecast == forecast)&&const DeepCollectionEquality().equals(other.history, _history)&&(identical(other.currencyCode, currencyCode) || other.currencyCode == currencyCode));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_sources),forecast,const DeepCollectionEquality().hash(_history),currencyCode);
+    return Object.hash(runtimeType,today,const DeepCollectionEquality().hash(_sources),forecast,const DeepCollectionEquality().hash(_history),currencyCode);
 }
 
 @override
 String toString() {
-    return 'IncomeState(sources: $sources, forecast: $forecast, history: $history, currencyCode: $currencyCode)';
+    return 'IncomeState(today: $today, sources: $sources, forecast: $forecast, history: $history, currencyCode: $currencyCode)';
 }
 
 
@@ -270,7 +272,7 @@ abstract mixin class _$IncomeStateCopyWith<$Res> implements $IncomeStateCopyWith
   factory _$IncomeStateCopyWith(_IncomeState value, $Res Function(_IncomeState) _then) = __$IncomeStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<SourceView> sources, IncomeForecast forecast, List<MonthIncome> history, String currencyCode
+ DateTime today, List<SourceView> sources, IncomeForecast forecast, List<MonthIncome> history, String currencyCode
 });
 
 
@@ -287,9 +289,10 @@ class __$IncomeStateCopyWithImpl<$Res>
 
 /// Create a copy of IncomeState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? sources = null,Object? forecast = null,Object? history = null,Object? currencyCode = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? today = null,Object? sources = null,Object? forecast = null,Object? history = null,Object? currencyCode = null,}) {
   return _then(_IncomeState(
-sources: null == sources ? _self._sources : sources // ignore: cast_nullable_to_non_nullable
+today: null == today ? _self.today : today // ignore: cast_nullable_to_non_nullable
+as DateTime,sources: null == sources ? _self._sources : sources // ignore: cast_nullable_to_non_nullable
 as List<SourceView>,forecast: null == forecast ? _self.forecast : forecast // ignore: cast_nullable_to_non_nullable
 as IncomeForecast,history: null == history ? _self._history : history // ignore: cast_nullable_to_non_nullable
 as List<MonthIncome>,currencyCode: null == currencyCode ? _self.currencyCode : currencyCode // ignore: cast_nullable_to_non_nullable

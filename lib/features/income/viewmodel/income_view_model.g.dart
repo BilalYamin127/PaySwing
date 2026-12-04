@@ -33,7 +33,7 @@ final class IncomeViewModelProvider
   IncomeViewModel create() => IncomeViewModel();
 }
 
-String _$incomeViewModelHash() => r'0c4aec4257d2fb8ef02c38e32f9afe1a3c506f35';
+String _$incomeViewModelHash() => r'db39fbc93613d667ef20d3a27f249de9628c4bd1';
 
 abstract class _$IncomeViewModel extends $AsyncNotifier<IncomeState> {
   FutureOr<IncomeState> build();

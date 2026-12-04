@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$HomeState {
 
- SafeToSpendResult get summary;/// What is safe to spend over the whole of today.
+ DateTime get now; SafeToSpendResult get summary;/// What is safe to spend over the whole of today.
  int get dailyAllowanceMinor;/// Everyday spending recorded today (bill payments excluded).
  int get spentTodayMinor; AppSettings get settings; List<TransactionEntry> get recent; Map<int, Category> get categories; Map<int, IncomeSource> get sources; bool get isNewUser;
 /// Create a copy of HomeState
@@ -29,20 +29,20 @@ $HomeStateCopyWith<HomeState> get copyWith => _$HomeStateCopyWithImpl<HomeState>
 @override
 bool operator ==(Object other) {
   final _this = this as HomeState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeState&&(identical(other.summary, _this.summary) || other.summary == _this.summary)&&(identical(other.dailyAllowanceMinor, _this.dailyAllowanceMinor) || other.dailyAllowanceMinor == _this.dailyAllowanceMinor)&&(identical(other.spentTodayMinor, _this.spentTodayMinor) || other.spentTodayMinor == _this.spentTodayMinor)&&(identical(other.settings, _this.settings) || other.settings == _this.settings)&&const DeepCollectionEquality().equals(other.recent, _this.recent)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&(identical(other.isNewUser, _this.isNewUser) || other.isNewUser == _this.isNewUser));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeState&&(identical(other.now, _this.now) || other.now == _this.now)&&(identical(other.summary, _this.summary) || other.summary == _this.summary)&&(identical(other.dailyAllowanceMinor, _this.dailyAllowanceMinor) || other.dailyAllowanceMinor == _this.dailyAllowanceMinor)&&(identical(other.spentTodayMinor, _this.spentTodayMinor) || other.spentTodayMinor == _this.spentTodayMinor)&&(identical(other.settings, _this.settings) || other.settings == _this.settings)&&const DeepCollectionEquality().equals(other.recent, _this.recent)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&(identical(other.isNewUser, _this.isNewUser) || other.isNewUser == _this.isNewUser));
 }
 
 
 @override
 int get hashCode {
   final _this = this as HomeState;
-  return Object.hash(runtimeType,_this.summary,_this.dailyAllowanceMinor,_this.spentTodayMinor,_this.settings,const DeepCollectionEquality().hash(_this.recent),const DeepCollectionEquality().hash(_this.categories),const DeepCollectionEquality().hash(_this.sources),_this.isNewUser);
+  return Object.hash(runtimeType,_this.now,_this.summary,_this.dailyAllowanceMinor,_this.spentTodayMinor,_this.settings,const DeepCollectionEquality().hash(_this.recent),const DeepCollectionEquality().hash(_this.categories),const DeepCollectionEquality().hash(_this.sources),_this.isNewUser);
 }
 
 @override
 String toString() {
   final _this = this as HomeState;
-  return 'HomeState(summary: ${_this.summary}, dailyAllowanceMinor: ${_this.dailyAllowanceMinor}, spentTodayMinor: ${_this.spentTodayMinor}, settings: ${_this.settings}, recent: ${_this.recent}, categories: ${_this.categories}, sources: ${_this.sources}, isNewUser: ${_this.isNewUser})';
+  return 'HomeState(now: ${_this.now}, summary: ${_this.summary}, dailyAllowanceMinor: ${_this.dailyAllowanceMinor}, spentTodayMinor: ${_this.spentTodayMinor}, settings: ${_this.settings}, recent: ${_this.recent}, categories: ${_this.categories}, sources: ${_this.sources}, isNewUser: ${_this.isNewUser})';
 }
 
 
@@ -53,7 +53,7 @@ abstract mixin class $HomeStateCopyWith<$Res>  {
   factory $HomeStateCopyWith(HomeState value, $Res Function(HomeState) _then) = _$HomeStateCopyWithImpl;
 @useResult
 $Res call({
- SafeToSpendResult summary, int dailyAllowanceMinor, int spentTodayMinor, AppSettings settings, List<TransactionEntry> recent, Map<int, Category> categories, Map<int, IncomeSource> sources, bool isNewUser
+ DateTime now, SafeToSpendResult summary, int dailyAllowanceMinor, int spentTodayMinor, AppSettings settings, List<TransactionEntry> recent, Map<int, Category> categories, Map<int, IncomeSource> sources, bool isNewUser
 });
 
 
@@ -70,9 +70,10 @@ class _$HomeStateCopyWithImpl<$Res>
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? summary = null,Object? dailyAllowanceMinor = null,Object? spentTodayMinor = null,Object? settings = null,Object? recent = null,Object? categories = null,Object? sources = null,Object? isNewUser = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? now = null,Object? summary = null,Object? dailyAllowanceMinor = null,Object? spentTodayMinor = null,Object? settings = null,Object? recent = null,Object? categories = null,Object? sources = null,Object? isNewUser = null,}) {
   return _then(HomeState(
-summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
+now: null == now ? _self.now : now // ignore: cast_nullable_to_non_nullable
+as DateTime,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as SafeToSpendResult,dailyAllowanceMinor: null == dailyAllowanceMinor ? _self.dailyAllowanceMinor : dailyAllowanceMinor // ignore: cast_nullable_to_non_nullable
 as int,spentTodayMinor: null == spentTodayMinor ? _self.spentTodayMinor : spentTodayMinor // ignore: cast_nullable_to_non_nullable
 as int,settings: null == settings ? _self.settings : settings // ignore: cast_nullable_to_non_nullable
@@ -174,10 +175,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SafeToSpendResult summary,  int dailyAllowanceMinor,  int spentTodayMinor,  AppSettings settings,  List<TransactionEntry> recent,  Map<int, Category> categories,  Map<int, IncomeSource> sources,  bool isNewUser)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime now,  SafeToSpendResult summary,  int dailyAllowanceMinor,  int spentTodayMinor,  AppSettings settings,  List<TransactionEntry> recent,  Map<int, Category> categories,  Map<int, IncomeSource> sources,  bool isNewUser)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HomeState() when $default != null:
-return $default(_that.summary,_that.dailyAllowanceMinor,_that.spentTodayMinor,_that.settings,_that.recent,_that.categories,_that.sources,_that.isNewUser);case _:
+return $default(_that.now,_that.summary,_that.dailyAllowanceMinor,_that.spentTodayMinor,_that.settings,_that.recent,_that.categories,_that.sources,_that.isNewUser);case _:
   return orElse();
 
 }
@@ -195,10 +196,10 @@ return $default(_that.summary,_that.dailyAllowanceMinor,_that.spentTodayMinor,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SafeToSpendResult summary,  int dailyAllowanceMinor,  int spentTodayMinor,  AppSettings settings,  List<TransactionEntry> recent,  Map<int, Category> categories,  Map<int, IncomeSource> sources,  bool isNewUser)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime now,  SafeToSpendResult summary,  int dailyAllowanceMinor,  int spentTodayMinor,  AppSettings settings,  List<TransactionEntry> recent,  Map<int, Category> categories,  Map<int, IncomeSource> sources,  bool isNewUser)  $default,) {final _that = this;
 switch (_that) {
 case _HomeState():
-return $default(_that.summary,_that.dailyAllowanceMinor,_that.spentTodayMinor,_that.settings,_that.recent,_that.categories,_that.sources,_that.isNewUser);case _:
+return $default(_that.now,_that.summary,_that.dailyAllowanceMinor,_that.spentTodayMinor,_that.settings,_that.recent,_that.categories,_that.sources,_that.isNewUser);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -215,10 +216,10 @@ return $default(_that.summary,_that.dailyAllowanceMinor,_that.spentTodayMinor,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SafeToSpendResult summary,  int dailyAllowanceMinor,  int spentTodayMinor,  AppSettings settings,  List<TransactionEntry> recent,  Map<int, Category> categories,  Map<int, IncomeSource> sources,  bool isNewUser)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime now,  SafeToSpendResult summary,  int dailyAllowanceMinor,  int spentTodayMinor,  AppSettings settings,  List<TransactionEntry> recent,  Map<int, Category> categories,  Map<int, IncomeSource> sources,  bool isNewUser)?  $default,) {final _that = this;
 switch (_that) {
 case _HomeState() when $default != null:
-return $default(_that.summary,_that.dailyAllowanceMinor,_that.spentTodayMinor,_that.settings,_that.recent,_that.categories,_that.sources,_that.isNewUser);case _:
+return $default(_that.now,_that.summary,_that.dailyAllowanceMinor,_that.spentTodayMinor,_that.settings,_that.recent,_that.categories,_that.sources,_that.isNewUser);case _:
   return null;
 
 }
@@ -230,9 +231,10 @@ return $default(_that.summary,_that.dailyAllowanceMinor,_that.spentTodayMinor,_t
 
 
 class _HomeState extends HomeState {
-  const _HomeState({required this.summary, required this.dailyAllowanceMinor, required this.spentTodayMinor, required this.settings, required  List<TransactionEntry> recent, required  Map<int, Category> categories, required  Map<int, IncomeSource> sources, required this.isNewUser}): _recent = recent,_categories = categories,_sources = sources,super._();
+  const _HomeState({required this.now, required this.summary, required this.dailyAllowanceMinor, required this.spentTodayMinor, required this.settings, required  List<TransactionEntry> recent, required  Map<int, Category> categories, required  Map<int, IncomeSource> sources, required this.isNewUser}): _recent = recent,_categories = categories,_sources = sources,super._();
   
 
+@override final  DateTime now;
 @override final  SafeToSpendResult summary;
 /// What is safe to spend over the whole of today.
 @override final  int dailyAllowanceMinor;
@@ -272,18 +274,18 @@ _$HomeStateCopyWith<_HomeState> get copyWith => __$HomeStateCopyWithImpl<_HomeSt
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeState&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.dailyAllowanceMinor, dailyAllowanceMinor) || other.dailyAllowanceMinor == dailyAllowanceMinor)&&(identical(other.spentTodayMinor, spentTodayMinor) || other.spentTodayMinor == spentTodayMinor)&&(identical(other.settings, settings) || other.settings == settings)&&const DeepCollectionEquality().equals(other.recent, _recent)&&const DeepCollectionEquality().equals(other.categories, _categories)&&const DeepCollectionEquality().equals(other.sources, _sources)&&(identical(other.isNewUser, isNewUser) || other.isNewUser == isNewUser));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomeState&&(identical(other.now, now) || other.now == now)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.dailyAllowanceMinor, dailyAllowanceMinor) || other.dailyAllowanceMinor == dailyAllowanceMinor)&&(identical(other.spentTodayMinor, spentTodayMinor) || other.spentTodayMinor == spentTodayMinor)&&(identical(other.settings, settings) || other.settings == settings)&&const DeepCollectionEquality().equals(other.recent, _recent)&&const DeepCollectionEquality().equals(other.categories, _categories)&&const DeepCollectionEquality().equals(other.sources, _sources)&&(identical(other.isNewUser, isNewUser) || other.isNewUser == isNewUser));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,summary,dailyAllowanceMinor,spentTodayMinor,settings,const DeepCollectionEquality().hash(_recent),const DeepCollectionEquality().hash(_categories),const DeepCollectionEquality().hash(_sources),isNewUser);
+    return Object.hash(runtimeType,now,summary,dailyAllowanceMinor,spentTodayMinor,settings,const DeepCollectionEquality().hash(_recent),const DeepCollectionEquality().hash(_categories),const DeepCollectionEquality().hash(_sources),isNewUser);
 }
 
 @override
 String toString() {
-    return 'HomeState(summary: $summary, dailyAllowanceMinor: $dailyAllowanceMinor, spentTodayMinor: $spentTodayMinor, settings: $settings, recent: $recent, categories: $categories, sources: $sources, isNewUser: $isNewUser)';
+    return 'HomeState(now: $now, summary: $summary, dailyAllowanceMinor: $dailyAllowanceMinor, spentTodayMinor: $spentTodayMinor, settings: $settings, recent: $recent, categories: $categories, sources: $sources, isNewUser: $isNewUser)';
 }
 
 
@@ -294,7 +296,7 @@ abstract mixin class _$HomeStateCopyWith<$Res> implements $HomeStateCopyWith<$Re
   factory _$HomeStateCopyWith(_HomeState value, $Res Function(_HomeState) _then) = __$HomeStateCopyWithImpl;
 @override @useResult
 $Res call({
- SafeToSpendResult summary, int dailyAllowanceMinor, int spentTodayMinor, AppSettings settings, List<TransactionEntry> recent, Map<int, Category> categories, Map<int, IncomeSource> sources, bool isNewUser
+ DateTime now, SafeToSpendResult summary, int dailyAllowanceMinor, int spentTodayMinor, AppSettings settings, List<TransactionEntry> recent, Map<int, Category> categories, Map<int, IncomeSource> sources, bool isNewUser
 });
 
 
@@ -311,9 +313,10 @@ class __$HomeStateCopyWithImpl<$Res>
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? summary = null,Object? dailyAllowanceMinor = null,Object? spentTodayMinor = null,Object? settings = null,Object? recent = null,Object? categories = null,Object? sources = null,Object? isNewUser = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? now = null,Object? summary = null,Object? dailyAllowanceMinor = null,Object? spentTodayMinor = null,Object? settings = null,Object? recent = null,Object? categories = null,Object? sources = null,Object? isNewUser = null,}) {
   return _then(_HomeState(
-summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
+now: null == now ? _self.now : now // ignore: cast_nullable_to_non_nullable
+as DateTime,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as SafeToSpendResult,dailyAllowanceMinor: null == dailyAllowanceMinor ? _self.dailyAllowanceMinor : dailyAllowanceMinor // ignore: cast_nullable_to_non_nullable
 as int,spentTodayMinor: null == spentTodayMinor ? _self.spentTodayMinor : spentTodayMinor // ignore: cast_nullable_to_non_nullable
 as int,settings: null == settings ? _self.settings : settings // ignore: cast_nullable_to_non_nullable

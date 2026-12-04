@@ -14,6 +14,7 @@ abstract final class AppConstants {
 
   static const exportFormatVersion = 1;
   static const exportFilePrefix = 'payswing-backup';
+  static const version = '1.0.0';
 }
 
 /// Currencies offered in Settings. Any ISO 4217 code works in the database.

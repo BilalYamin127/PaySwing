@@ -18,6 +18,7 @@ part 'bills_view_model.g.dart';
 @freezed
 abstract class BillsState with _$BillsState {
   const factory BillsState({
+    required DateTime today,
     required List<BillView> bills,
 
     /// Average monthly cost of active bills that are not trimmed.
@@ -71,6 +72,7 @@ class BillsViewModel extends _$BillsViewModel {
         });
 
     return BillsState(
+      today: today,
       bills: views,
       monthlyTotalMinor: views
           .where(

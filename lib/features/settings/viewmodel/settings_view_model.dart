@@ -50,6 +50,9 @@ class SettingsViewModel extends _$SettingsViewModel {
     return _update((s) => s.copyWith(remindersEnabled: on));
   }
 
+  Future<String?> setStartingBalanceMinor(int minor) =>
+      _update((s) => s.copyWith(startingBalanceMinor: minor));
+
   /// [text] is what the user typed, for example "1,250.00".
   Future<String?> setStartingBalance(String text) async {
     final currency = (await future).currencyCode;

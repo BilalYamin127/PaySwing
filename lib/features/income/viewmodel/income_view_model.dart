@@ -19,6 +19,7 @@ part 'income_view_model.g.dart';
 @freezed
 abstract class IncomeState with _$IncomeState {
   const factory IncomeState({
+    required DateTime today,
     required List<SourceView> sources,
     required IncomeForecast forecast,
 
@@ -50,6 +51,7 @@ class IncomeViewModel extends _$IncomeViewModel {
     final horizon = DateUtilsX.addMonths(today, 13);
 
     return IncomeState(
+      today: today,
       sources:
           [
             for (final s in sources)
@@ -108,21 +110,22 @@ class IncomeViewModel extends _$IncomeViewModel {
   Future<String?> recordPayment(
     IncomeSource source, {
     required int amountMinor,
-    required DateTime receivedOn,
-  }) => runAction(
-    () => ref
+    DateTime? receivedOn,
+  }) => runAction(() {
+    final date = receivedOn ?? ref.read(clockProvider)();
+    return ref
         .read(incomeSourceRepositoryProvider)
         .recordPayment(
           TransactionEntry(
             type: TransactionType.income,
             amountMinor: amountMinor,
-            date: receivedOn,
+            date: date,
           ),
           source: source,
           nextExpectedDate: IncomeSchedule.nextExpectedAfterPayment(
             source,
-            receivedOn,
+            date,
           ),
-        ),
-  );
+        );
+  });
 }

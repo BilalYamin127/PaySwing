@@ -21,6 +21,7 @@ part 'home_view_model.g.dart';
 @freezed
 abstract class HomeState with _$HomeState {
   const factory HomeState({
+    required DateTime now,
     required SafeToSpendResult summary,
 
     /// What is safe to spend over the whole of today.
@@ -92,6 +93,7 @@ class HomeViewModel extends _$HomeViewModel {
     );
 
     return HomeState(
+      now: now,
       summary: summary,
       dailyAllowanceMinor: summary.safeToSpendTodayMinor,
       spentTodayMinor: spentToday,
