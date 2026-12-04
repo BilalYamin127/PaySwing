@@ -72,6 +72,10 @@ class DriftTransactionRepository implements TransactionRepository {
   );
 
   @override
+  Future<TransactionEntry?> getById(int id) =>
+      guardStorage(() async => (await _dao.getById(id))?.toEntity());
+
+  @override
   Future<int> add(TransactionEntry entry) => guardStorage(
     () => _dao.insertOne(_validated(entry).copyWith(id: null).toCompanion()),
   );

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome status bar icon: a swinging wave inside a ring. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2A10,10 0,1 0,22 12,10 10,0 0,0 12,2ZM12,20A8,8 0,1 1,20 12,8 8,0 0,1 12,20Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5.5,13.2C7.4,9.4 9.6,9.4 11.2,12.1S15,14.8 18.5,10.8L18.5,13.3C15.6,16.6 12.4,16.4 10.6,13.4 9.4,11.4 8.1,11.5 6.9,14Z" />
+</vector>

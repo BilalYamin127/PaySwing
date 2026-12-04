@@ -20,13 +20,13 @@ _TransactionEntry _$TransactionEntryFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$TransactionEntryToJson(_TransactionEntry instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'id': ?instance.id,
       'type': _$TransactionTypeEnumMap[instance.type]!,
       'amountMinor': instance.amountMinor,
-      'categoryId': instance.categoryId,
-      'sourceId': instance.sourceId,
-      'recurringItemId': instance.recurringItemId,
-      'note': instance.note,
+      'categoryId': ?instance.categoryId,
+      'sourceId': ?instance.sourceId,
+      'recurringItemId': ?instance.recurringItemId,
+      'note': ?instance.note,
       'date': instance.date.toIso8601String(),
     };
 

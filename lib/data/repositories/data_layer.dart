@@ -8,6 +8,7 @@ import '../database/daos/income_sources_dao.dart';
 import '../database/daos/recurring_items_dao.dart';
 import '../database/daos/settings_dao.dart';
 import '../database/daos/transactions_dao.dart';
+import 'drift_backup_repository.dart';
 import 'drift_category_repository.dart';
 import 'drift_income_source_repository.dart';
 import 'drift_recurring_item_repository.dart';
@@ -34,6 +35,9 @@ List<Override> dataLayerOverrides({AppDatabase? database}) {
     ),
     settingsRepositoryProvider.overrideWith(
       (ref) => DriftSettingsRepository(SettingsDao(db(ref))),
+    ),
+    backupRepositoryProvider.overrideWith(
+      (ref) => DriftBackupRepository(db(ref)),
     ),
   ];
 }

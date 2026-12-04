@@ -27,6 +27,7 @@ abstract interface class TransactionRepository {
   );
 
   Future<List<TransactionEntry>> getAll();
+  Future<TransactionEntry?> getById(int id);
 
   /// Saves a new transaction and returns its id.
   Future<int> add(TransactionEntry entry);

@@ -102,6 +102,9 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase>
   Future<List<TransactionRow>> getAll() =>
       (select(transactions)..orderBy([(t) => OrderingTerm.asc(t.date)])).get();
 
+  Future<TransactionRow?> getById(int id) =>
+      (select(transactions)..where((t) => t.id.equals(id))).getSingleOrNull();
+
   Future<int> insertOne(TransactionsCompanion entry) =>
       into(transactions).insert(entry);
 

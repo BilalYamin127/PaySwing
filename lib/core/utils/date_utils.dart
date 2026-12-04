@@ -10,6 +10,10 @@ abstract final class DateUtilsX {
     return b.difference(a).inDays;
   }
 
+  /// Adds calendar days (safe across daylight saving changes).
+  static DateTime addDays(DateTime d, int days) =>
+      DateTime(d.year, d.month, d.day + days);
+
   static int daysInMonth(int year, int month) =>
       DateTime(year, month + 1, 0).day;
 

@@ -25,16 +25,16 @@ _RecurringItem _$RecurringItemFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$RecurringItemToJson(_RecurringItem instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'id': ?instance.id,
       'name': instance.name,
       'amountMinor': instance.amountMinor,
       'frequency': _$BillFrequencyEnumMap[instance.frequency]!,
       'dueDay': instance.dueDay,
-      'dueMonth': instance.dueMonth,
-      'categoryId': instance.categoryId,
+      'dueMonth': ?instance.dueMonth,
+      'categoryId': ?instance.categoryId,
       'isEssential': instance.isEssential,
       'reminderEnabled': instance.reminderEnabled,
-      'lastPaidDueDate': instance.lastPaidDueDate?.toIso8601String(),
+      'lastPaidDueDate': ?instance.lastPaidDueDate?.toIso8601String(),
       'isActive': instance.isActive,
     };
 

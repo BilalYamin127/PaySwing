@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'backup_repository.dart';
 import 'category_repository.dart';
 import 'income_source_repository.dart';
 import 'recurring_item_repository.dart';
@@ -36,3 +37,6 @@ RecurringItemRepository recurringItemRepository(Ref ref) =>
 @Riverpod(keepAlive: true)
 SettingsRepository settingsRepository(Ref ref) =>
     _unbound('settingsRepository');
+
+@Riverpod(keepAlive: true)
+BackupRepository backupRepository(Ref ref) => _unbound('backupRepository');

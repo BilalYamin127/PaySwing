@@ -20,11 +20,11 @@ _IncomeSource _$IncomeSourceFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$IncomeSourceToJson(_IncomeSource instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'id': ?instance.id,
       'name': instance.name,
       'expectedAmountMinor': instance.expectedAmountMinor,
       'frequency': _$IncomeFrequencyEnumMap[instance.frequency]!,
-      'nextExpectedDate': instance.nextExpectedDate?.toIso8601String(),
+      'nextExpectedDate': ?instance.nextExpectedDate?.toIso8601String(),
       'isActive': instance.isActive,
     };
 

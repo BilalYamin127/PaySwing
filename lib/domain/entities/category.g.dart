@@ -17,7 +17,7 @@ _Category _$CategoryFromJson(Map<String, dynamic> json) => _Category(
 );
 
 Map<String, dynamic> _$CategoryToJson(_Category instance) => <String, dynamic>{
-  'id': instance.id,
+  'id': ?instance.id,
   'name': instance.name,
   'iconKey': instance.iconKey,
   'colorValue': instance.colorValue,

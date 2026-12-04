@@ -1,5 +1,8 @@
+import '../../domain/entities/enums.dart';
 import '../../domain/entities/income_source.dart';
+import '../../domain/entities/transaction_entry.dart';
 import '../../domain/repositories/income_source_repository.dart';
+import '../../core/errors/app_failure.dart';
 import '../database/daos/income_sources_dao.dart';
 import '../models/mappers.dart';
 import 'storage_guard.dart';
@@ -34,6 +37,30 @@ class DriftIncomeSourceRepository implements IncomeSourceRepository {
 
   @override
   Future<void> delete(int id) => guardStorage(() => _dao.deleteById(id));
+
+  @override
+  Future<int> recordPayment(
+    TransactionEntry payment, {
+    required IncomeSource source,
+    required DateTime? nextExpectedDate,
+  }) => guardStorage(() async {
+    Validators.requireId(source.id);
+    Validators.positiveAmount(payment.amountMinor);
+    if (payment.type != TransactionType.income) {
+      throw const ValidationFailure('A payment must be income.');
+    }
+    return _dao.recordPayment(
+      payment: payment
+          .copyWith(
+            id: null,
+            sourceId: source.id,
+            note: Validators.note(payment.note),
+          )
+          .toCompanion(),
+      sourceId: source.id!,
+      nextExpectedDate: nextExpectedDate,
+    );
+  });
 
   IncomeSource _validated(IncomeSource s) {
     Validators.nonNegativeAmount(s.expectedAmountMinor);
