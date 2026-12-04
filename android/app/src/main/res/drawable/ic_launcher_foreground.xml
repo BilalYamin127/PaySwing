@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon foreground: the PaySwing ring and wave, inside the 66dp
+     safe zone of the 108dp canvas. Also used as the monochrome layer. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="30"
+        android:translateY="30"
+        android:scaleX="2"
+        android:scaleY="2">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M12,2A10,10 0,1 0,22 12,10 10,0 0,0 12,2ZM12,20A8,8 0,1 1,20 12,8 8,0 0,1 12,20Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M5.5,13.2C7.4,9.4 9.6,9.4 11.2,12.1S15,14.8 18.5,10.8L18.5,13.3C15.6,16.6 12.4,16.4 10.6,13.4 9.4,11.4 8.1,11.5 6.9,14Z" />
+    </group>
+</vector>
