@@ -44,3 +44,13 @@ storeFile=/absolute/path/to/upload-keystore.jks
 ```
 
 Without it, release builds are signed with the debug key.
+
+## Store listing kit
+
+Everything for the Play Store is in `store_listing/`:
+
+- `listing.md`: name, descriptions, release notes, category, Data safety answers, release history.
+- `privacy_policy.md`: host it publicly and paste its URL into Play Console.
+- `assets_prompts.md`: prompts for the icon, feature graphic and screenshot frames.
+- `graphics/icon-512.png`: the store icon.
+- `screenshots/`: run `store_listing/screenshots/capture.sh` with a phone or emulator attached to capture the real app with demo data and frame the images at 1080 x 1920.
