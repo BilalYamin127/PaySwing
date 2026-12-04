@@ -1,0 +1,6 @@
+<!-- PaySwing is fully offline. Strip INTERNET from release builds even if a
+     plugin declares it. Debug and profile builds keep it for Flutter tooling. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+</manifest>
